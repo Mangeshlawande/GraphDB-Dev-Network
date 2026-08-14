@@ -83,14 +83,14 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-grid">
         <div className="mx-auto max-w-6xl px-6 pb-14 pt-16 sm:pt-24">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-graphite-200 bg-white px-3 py-1 text-xs font-medium text-graphite-500">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-graphite-200 bg-white px-3 py-1 text-xs font-medium text-graphite-500 dark:border-graphite-700 dark:bg-graphite-800 dark:text-graphite-400">
             <span className="h-1.5 w-1.5 rounded-full bg-signal-500" />
             Live graph traversal, not a directory
           </p>
-          <h1 className="max-w-2xl font-display text-4xl font-semibold leading-tight tracking-tight text-graphite-900 sm:text-5xl">
+          <h1 className="max-w-2xl font-display text-4xl font-semibold leading-tight tracking-tight text-graphite-900 sm:text-5xl dark:text-graphite-50">
             See how your engineers actually connect.
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-graphite-600 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-graphite-600 sm:text-lg dark:text-graphite-400">
             Every developer here is a node. Skills, projects, technologies, and
             companies are edges you can walk — two, three hops at a time — to
             find who really knows what, and who they built it with.
@@ -104,7 +104,7 @@ export default function HomePage() {
       {/* Stats */}
       <section className="mx-auto max-w-6xl px-6">
         {statsState.status === "error" ? (
-          <div className="rounded-2xl border border-graphite-200 bg-white px-5 py-4 text-sm text-graphite-500">
+          <div className="rounded-2xl border border-graphite-200 bg-white px-5 py-4 text-sm text-graphite-500 dark:border-graphite-700 dark:bg-graphite-800 dark:text-graphite-400">
             Statistics are unavailable right now. {statsState.message}
           </div>
         ) : (
@@ -114,7 +114,7 @@ export default function HomePage() {
               : Array.from({ length: 6 }).map((_, i) => (
                   <div
                     key={i}
-                    className="h-24 animate-pulse rounded-2xl border border-graphite-200 bg-white"
+                    className="h-24 animate-pulse rounded-2xl border border-graphite-200 bg-white dark:border-graphite-700 dark:bg-graphite-800"
                   />
                 ))}
           </div>
@@ -124,11 +124,11 @@ export default function HomePage() {
       {/* Developer grid */}
       <section className="mx-auto max-w-6xl px-6 py-14">
         <div className="mb-6 flex items-baseline justify-between">
-          <h2 className="font-display text-xl font-semibold text-graphite-900">
+          <h2 className="font-display text-xl font-semibold text-graphite-900 dark:text-graphite-50">
             {search.trim() ? "Matching developers" : "All developers"}
           </h2>
           {developersState.status === "ready" ? (
-            <span className="text-sm text-graphite-400">
+            <span className="text-sm text-graphite-400 dark:text-graphite-500">
               {developersState.data.length} result
               {developersState.data.length === 1 ? "" : "s"}
             </span>

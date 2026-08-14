@@ -117,7 +117,15 @@ Visit `http://localhost:3000`.
 
 ## 8. Seed Data
 
-Populate CognoDB with the sample knowledge graph (15 developers, 25 skills, 10 projects, 15 technologies, 5 companies, 40+ relationships):
+Before seeding — which clears any existing graph data — verify your credentials actually connect:
+
+```bash
+npm run test:connection
+```
+
+This checks the three env vars are set, confirms the required packages are installed, calls `driver.verifyConnectivity()`, and reports the current node count. Fix anything it flags before continuing.
+
+Once that passes, populate CognoDB with the sample knowledge graph (15 developers, 25 skills, 10 projects, 15 technologies, 5 companies, 100+ relationships):
 
 ```bash
 npm run seed
