@@ -189,38 +189,12 @@ Every route uses `NextResponse.json()`, wraps its work in `try/catch`, returns t
 
 Add screenshots to `public/screenshots/` (e.g. `home.png`, `developer-detail.png`) after running the app locally, then reference them here:
 
-```md
-![Home dashboard](public/screenshots/home.png)
-![Developer detail](public/screenshots/developer-detail.png)
-```
 
-## 12. Deployment to Vercel
+[Home dashboard](public/screenshots/home.png)
 
-```bash
-npm run build
-```
+[Developer detail](public/screenshots/developer-detail.png)
 
-Then:
-
-1. Push this repository to GitHub.
-2. Import it into Vercel.
-3. In **Project Settings → Environment Variables**, add:
-   - `COGNODB_URI`
-   - `COGNODB_USERNAME`
-   - `COGNODB_PASSWORD`
-4. Deploy. Vercel will run `npm run build` and serve the app; API routes run as serverless functions and open short-lived driver sessions per request.
-
-## 13. Demo Video Instructions
-
-A short walkthrough should show, in order:
-
-1. The home dashboard loading live stats from CognoDB.
-2. Searching for a developer by name or role.
-3. Opening a developer's detail page — point out that the **Technologies** section is derived from a 2-hop traversal, not a direct relationship.
-4. The **Recommended collaborators** section, explaining it's computed from shared `KNOWS` edges.
-5. Clicking into a recommended or connected developer to show the graph is genuinely explorable, not just a fixed page.
-
-## 14. Future Improvements
+## 12. Future Improvements
 
 - Visual graph canvas (force-directed layout) instead of list-based relationship views
 - Full-text search index in CognoDB instead of `CONTAINS` filtering
